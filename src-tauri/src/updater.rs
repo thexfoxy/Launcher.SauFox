@@ -39,7 +39,7 @@ fn show_main(app: &AppHandle) {
 async fn run(app: AppHandle, update: Update) {
     let info = json!({ "version": update.version, "current": update.current_version });
     let window = WebviewWindowBuilder::new(&app, "update", WebviewUrl::App("update.html".into()))
-        .title("SauFox")
+        .title("GRIFFIN FOX")
         .inner_size(504.0, 244.0)
         .resizable(false)
         .maximizable(false)

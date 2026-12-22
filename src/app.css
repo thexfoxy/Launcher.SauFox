@@ -1,6 +1,19 @@
-/* SauFox launcher — cyberpunk glass. A flat, glassy, neon-lit take on the
-   site's dark orange look, tuned for a Steam-like store + library. Every
-   motion here is guarded by prefers-reduced-motion at the end of the file. */
+/* GRIFFIN FOX launcher. The studio’s Ink, Graphite and Ember palette
+   extends across the store, library and player profile. */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("space-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("barlow-condensed-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Inter";
   src: url("inter-latin.woff2") format("woff2");
@@ -15,18 +28,18 @@
 }
 
 :root {
-  --bg: #0a0a0d;
-  --bg-2: #101016;
-  --surface: rgba(20, 20, 26, 0.94);
+  --bg: #0d0e0f;
+  --bg-2: #202326;
+  --surface: rgba(32, 35, 38, 0.94);
   --glass: rgba(255, 255, 255, 0.045);
   --glass-2: rgba(255, 255, 255, 0.08);
   --line: rgba(255, 255, 255, 0.08);
   --line-bright: rgba(255, 255, 255, 0.16);
-  --text: #f6f4ef;
+  --text: #f5f3ed;
   --soft: #d7d4ce;
-  --muted: #8b8894;
-  --accent: #ff7a1a;
-  --accent-2: #ff5a00;
+  --muted: #a3a6a9;
+  --accent: #f2693d;
+  --accent-2: #d95633;
   --cyan: #34e6ff;
   --magenta: #ff4d9d;
   --green: #57d6a3;
@@ -35,11 +48,11 @@
   --bar: 44px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
 :lang(fa) {
-  --font: "Vazirmatn", "Inter", Tahoma, sans-serif;
+  --font: "Vazirmatn", "Space Grotesk", "Inter", Tahoma, sans-serif;
 }
 
 * {
@@ -63,7 +76,7 @@ body {
   padding-top: var(--bar);
 }
 ::selection {
-  background: rgba(255, 122, 26, 0.3);
+  background: rgba(242, 105, 61, 0.3);
 }
 ::-webkit-scrollbar {
   width: 10px;
@@ -71,7 +84,7 @@ body {
 ::-webkit-scrollbar-thumb {
   border: 3px solid transparent;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffb070, #ff7a1a 50%, #ff5a00) content-box;
+  background: linear-gradient(180deg, #ff976f, #f2693d 50%, #d95633) content-box;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -94,9 +107,9 @@ a {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(45% 55% at 88% -5%, rgba(255, 122, 26, 0.22), transparent 70%),
+    radial-gradient(45% 55% at 88% -5%, rgba(242, 105, 61, 0.22), transparent 70%),
     radial-gradient(40% 50% at -5% 105%, rgba(52, 230, 255, 0.08), transparent 70%),
-    radial-gradient(120% 120% at 80% -10%, #16131a 0%, var(--bg) 55%);
+    radial-gradient(120% 120% at 80% -10%, #202326 0%, var(--bg) 55%);
 }
 .fx__grid {
   position: absolute;
@@ -119,7 +132,7 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 0 6px 0 18px;
-  background: rgba(10, 10, 13, 0.96);
+  background: rgba(13, 14, 15, 0.96);
   border-bottom: 1px solid var(--line);
 }
 .titlebar__brand {
@@ -138,9 +151,9 @@ a {
   font-weight: 700;
   color: var(--accent);
   padding: 2px 7px;
-  border: 1px solid rgba(255, 122, 26, 0.35);
+  border: 1px solid rgba(242, 105, 61, 0.35);
   border-radius: 6px;
-  background: rgba(255, 122, 26, 0.08);
+  background: rgba(242, 105, 61, 0.08);
 }
 .titlebar__win {
   display: flex;
@@ -242,17 +255,17 @@ a {
   color: #1a0e04;
   /* Solid fallback + gradient, no custom-property indirection, so it can
      never collapse to the dark base background. */
-  background-color: #ff7a1a;
-  background-image: linear-gradient(120deg, #ffb35e, #ff7a1a 45%, #ff5a00);
-  box-shadow: 0 8px 26px -10px rgba(255, 122, 26, 0.75);
+  background-color: #f2693d;
+  background-image: linear-gradient(120deg, #ffb35e, #f2693d 45%, #d95633);
+  box-shadow: 0 8px 26px -10px rgba(242, 105, 61, 0.75);
 }
 /* Keep the orange on hover — the base .button:hover would otherwise paint it
    with the dark glass background. */
 .button--primary:hover {
   border-color: transparent;
   background-color: #ff8a2e;
-  background-image: linear-gradient(120deg, #ffc078, #ff7a1a 45%, #ff5a00);
-  box-shadow: 0 12px 34px -8px rgba(255, 122, 26, 0.9);
+  background-image: linear-gradient(120deg, #ffc078, #f2693d 45%, #d95633);
+  box-shadow: 0 12px 34px -8px rgba(242, 105, 61, 0.9);
 }
 .button--primary:hover::before {
   opacity: 0;
@@ -315,7 +328,7 @@ a {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: conic-gradient(from 0deg, transparent, rgba(255, 122, 26, 0.6), transparent 30%, rgba(52, 230, 255, 0.5), transparent 60%);
+  background: conic-gradient(from 0deg, transparent, rgba(242, 105, 61, 0.6), transparent 30%, rgba(52, 230, 255, 0.5), transparent 60%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -325,7 +338,7 @@ a {
   width: 76px;
   margin: 0 auto 18px;
   display: block;
-  filter: drop-shadow(0 6px 20px rgba(255, 122, 26, 0.4));
+  filter: drop-shadow(0 6px 20px rgba(242, 105, 61, 0.4));
 }
 .gate__kicker {
   margin: 0;
@@ -411,9 +424,9 @@ a {
   right: 8px;
   height: 66px;
   border-radius: 16px;
-  background: linear-gradient(120deg, rgba(255, 122, 26, 0.22), rgba(255, 90, 0, 0.14));
-  border: 1px solid rgba(255, 122, 26, 0.4);
-  box-shadow: inset 0 0 20px rgba(255, 122, 26, 0.15);
+  background: linear-gradient(120deg, rgba(242, 105, 61, 0.22), rgba(217, 86, 51, 0.14));
+  border: 1px solid rgba(242, 105, 61, 0.4);
+  box-shadow: inset 0 0 20px rgba(242, 105, 61, 0.15);
   transition: transform 0.5s var(--spring), opacity 0.3s;
   z-index: 0;
 }
@@ -694,14 +707,14 @@ a {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 26, 0.16), transparent 55%);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 105, 61, 0.16), transparent 55%);
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
 }
 .card:hover {
   border-color: var(--line-bright);
-  box-shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 122, 26, 0.2);
+  box-shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(242, 105, 61, 0.2);
 }
 .card:hover::after {
   opacity: 1;
@@ -796,7 +809,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, var(--bg) 2%, rgba(10, 10, 13, 0.4) 55%, rgba(10, 10, 13, 0.7));
+  background: linear-gradient(0deg, var(--bg) 2%, rgba(13, 14, 15, 0.4) 55%, rgba(13, 14, 15, 0.7));
 }
 .back {
   position: sticky;
@@ -811,7 +824,7 @@ a {
   gap: 6px;
   border-radius: 10px;
   border: 1px solid var(--line-bright);
-  background: rgba(10, 10, 13, 0.55);
+  background: rgba(13, 14, 15, 0.55);
   color: var(--soft);
   font-size: 13px;
   cursor: pointer;
@@ -923,8 +936,8 @@ a {
   margin-top: 14px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px dashed rgba(255, 122, 26, 0.4);
-  background: rgba(255, 122, 26, 0.06);
+  border: 1px dashed rgba(242, 105, 61, 0.4);
+  background: rgba(242, 105, 61, 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1004,7 +1017,7 @@ a {
 }
 .redeem input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.15);
+  box-shadow: 0 0 0 3px rgba(242, 105, 61, 0.15);
 }
 
 /* ---------- Empty / downloads ---------- */
@@ -1092,7 +1105,7 @@ a {
   z-index: 90;
   padding: 12px 20px;
   border-radius: 12px;
-  background: rgba(20, 20, 26, 0.92);
+  background: rgba(32, 35, 38, 0.92);
   border: 1px solid var(--line-bright);
   color: var(--text);
   font-size: 13px;
@@ -1280,13 +1293,13 @@ a {
   border: 1px solid var(--line);
   border-radius: 22px;
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(255, 122, 26, 0.12), transparent 60%),
+    radial-gradient(120% 140% at 0% 0%, rgba(242, 105, 61, 0.12), transparent 60%),
     radial-gradient(120% 140% at 100% 100%, rgba(52, 230, 255, 0.07), transparent 60%),
     var(--surface);
 }
 :lang(fa) .prof__head {
   background:
-    radial-gradient(120% 140% at 100% 0%, rgba(255, 122, 26, 0.12), transparent 60%),
+    radial-gradient(120% 140% at 100% 0%, rgba(242, 105, 61, 0.12), transparent 60%),
     radial-gradient(120% 140% at 0% 100%, rgba(52, 230, 255, 0.07), transparent 60%),
     var(--surface);
 }
@@ -1458,7 +1471,7 @@ a {
 .field input:focus,
 .field textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.15);
+  box-shadow: 0 0 0 3px rgba(242, 105, 61, 0.15);
 }
 .seg {
   display: flex;
@@ -1515,7 +1528,7 @@ a {
   border: 1px solid var(--line-bright);
   border-radius: 20px;
   background: rgba(16, 16, 21, 0.98);
-  box-shadow: 0 30px 80px -20px #000, 0 0 0 1px rgba(255, 122, 26, 0.06);
+  box-shadow: 0 30px 80px -20px #000, 0 0 0 1px rgba(242, 105, 61, 0.06);
   animation: chat-in 0.35s var(--ease) both;
 }
 .chat.is-leaving {
@@ -1626,8 +1639,8 @@ a {
   align-self: flex-end;
   border-end-start-radius: 14px;
   border-end-end-radius: 4px;
-  background: linear-gradient(135deg, rgba(255, 122, 26, 0.28), rgba(255, 90, 0, 0.18));
-  border: 1px solid rgba(255, 122, 26, 0.25);
+  background: linear-gradient(135deg, rgba(242, 105, 61, 0.28), rgba(217, 86, 51, 0.18));
+  border: 1px solid rgba(242, 105, 61, 0.25);
 }
 .msg__body {
   margin: 0;
@@ -1719,7 +1732,7 @@ a {
   align-items: center;
   gap: 10px;
   max-width: min(460px, 80vw);
-  border-color: rgba(255, 122, 26, 0.45);
+  border-color: rgba(242, 105, 61, 0.45);
   cursor: pointer;
 }
 .toast.is-msg > span:last-child {
@@ -1765,7 +1778,7 @@ a {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--accent), #ffb35e);
-  box-shadow: 0 0 12px rgba(255, 122, 26, 0.6);
+  box-shadow: 0 0 12px rgba(242, 105, 61, 0.6);
 }
 [dir="rtl"] .ach__bar span {
   background: linear-gradient(270deg, var(--accent), #ffb35e);
@@ -1790,7 +1803,7 @@ a {
 .ach__item.is-open {
   opacity: 1;
   filter: none;
-  border-color: rgba(255, 122, 26, 0.35);
+  border-color: rgba(242, 105, 61, 0.35);
 }
 .ach__icon {
   flex: none;
@@ -1804,7 +1817,7 @@ a {
   box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5), -2px -2px 8px rgba(255, 255, 255, 0.04);
 }
 .ach__item.is-open .ach__icon {
-  box-shadow: 0 0 0 2px rgba(255, 122, 26, 0.8), 0 0 16px rgba(255, 122, 26, 0.45);
+  box-shadow: 0 0 0 2px rgba(242, 105, 61, 0.8), 0 0 16px rgba(242, 105, 61, 0.45);
 }
 .ach__icon svg {
   width: 22px;
@@ -1826,4 +1839,16 @@ a {
 .ach__text small {
   font-size: 11px;
   color: var(--muted);
+}
+
+.fx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("logo.webp") 94% 55% / min(45vw, 460px) auto no-repeat;
+  opacity: 0.065;
+}
+:lang(en) .gate__title {
+  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+  letter-spacing: 0.03em;
 }

@@ -22,7 +22,7 @@ pub fn achievement(app: &AppHandle, event: &Value) {
         let script = format!("window.__SAUFOX_ACHIEVEMENT__ = {};", event);
         let label = format!("achievement-{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0));
         let Ok(window) = WebviewWindowBuilder::new(&app, label, WebviewUrl::App("achievement.html".into()))
-            .title("SauFox")
+            .title("GRIFFIN FOX")
             .inner_size(W, H)
             .resizable(false)
             .decorations(false)

@@ -2,7 +2,7 @@
 // shell. It only ever asks the backend (Rust) to do things; the backend holds
 // the session and talks to the server. Buying always bounces to the website,
 // so money changes hands there and only there. Bilingual, like the rest of
-// SauFox, and every motion respects prefers-reduced-motion.
+// GRIFFIN FOX, and every motion respects prefers-reduced-motion.
 const T = window.__TAURI__;
 const invoke = (cmd, args) => T.core.invoke(cmd, args);
 const listen = (event, cb) => T.event.listen(event, cb);
@@ -14,7 +14,7 @@ const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FA = {
   "Customer launcher": "لانچر مشتریان",
   "Your games, one launcher.": "بازی‌های شما، یک لانچر.",
-  "Sign in with your SauFox account": "ورود با حساب ساوفاکس",
+  "Sign in with your GRIFFIN FOX account": "ورود با حساب گریفین فاکس",
   "Waiting for you to allow it in the browser…": "منتظر تأیید شما در مرورگر…",
   "Sign-in cancelled.": "ورود لغو شد.",
   "Sign-in timed out.": "زمان ورود تمام شد.",
@@ -353,7 +353,7 @@ const gate = (problem) => {
   applyLang();
   const problemEl = h("p.gate__problem", { role: "alert" }, problem ? t("Something went wrong. Try again.") : "");
   const hint = h("p.gate__problem");
-  const go = glow(h("button.button.button--primary.button--lg.gate__go", {}, t("Sign in with your SauFox account")));
+  const go = glow(h("button.button.button--primary.button--lg.gate__go", {}, t("Sign in with your GRIFFIN FOX account")));
   go.addEventListener("click", async () => {
     go.disabled = true;
     problemEl.textContent = "";
@@ -374,9 +374,9 @@ const gate = (problem) => {
       "div.gate",
       h(
         "div.gate__card",
-        h("img.gate__logo", { src: "logo.webp", alt: "SauFox" }),
+        h("img.gate__logo", { src: "logo.webp", alt: "GRIFFIN FOX" }),
         h("p.gate__kicker", t("Customer launcher")),
-        h("h1.gate__title", "SauFox Entertainment"),
+        h("h1.gate__title", "GRIFFIN FOX"),
         h("p.gate__lead", t("Your games, one launcher.")),
         problemEl,
         go,
@@ -1043,8 +1043,14 @@ const updateFriendBadge = () => {
 
 const avatarEl = (person, size) => {
   const box = h("span.ava", { style: `--s:${size || 40}px` });
-  if (person.avatar_url) box.append(h("img", { src: person.avatar_url, alt: "", onerror: (e) => e.target.remove() }));
-  else box.textContent = (person.handle || "?").charAt(0).toUpperCase();
+  const fallback = "avatar-default.webp";
+  box.append(h("img", {
+    src: person.avatar_url || fallback,
+    alt: "",
+    onerror: (event) => {
+      if (!event.target.src.endsWith("/" + fallback)) event.target.src = fallback;
+    },
+  }));
   if (person.online) box.classList.add(person.playing_title || person.playing ? "is-playing" : "is-online");
   return box;
 };

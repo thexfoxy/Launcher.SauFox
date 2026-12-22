@@ -1,7 +1,7 @@
 [package]
 name = "saufox-launcher"
-version = "0.5.1"
-description = "SauFox Entertainment launcher"
+version = "0.5.2"
+description = "GRIFFIN FOX launcher"
 authors = ["SauFox Entertainment"]
 edition = "2021"
 rust-version = "1.77"

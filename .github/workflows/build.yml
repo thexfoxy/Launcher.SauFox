@@ -60,23 +60,29 @@ jobs:
           mkdir out
           # Keep the versioned installer, and also a stable name so the
           # website's download page can link to a URL that never changes.
-          cp src-tauri/target/release/bundle/nsis/*-setup.exe out/ || true
-          cp src-tauri/target/release/bundle/nsis/*-setup.exe out/SauFox-Setup.exe || true
-          # The update list launchers read (latest.json): the new version,
-          # its installer on the rolling "latest" release and its signature.
+          bundle=src-tauri/target/release/bundle/nsis
+          installers=("$bundle"/*_x64-setup.exe)
+          if [ "${#installers[@]}" -ne 1 ] || [ ! -f "${installers[0]}" ]; then
+            echo "::error::Expected exactly one x64 NSIS installer."
+            exit 1
+          fi
+          installer="${installers[0]}"
           VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
-          EXE="SauFox_${VERSION}_x64-setup.exe"
-          SIG="src-tauri/target/release/bundle/nsis/${EXE}.sig"
+          EXE="Griffin-Fox_${VERSION}_x64-setup.exe"
+          cp "$installer" "out/$EXE"
+          cp "$installer" out/SauFox-Setup.exe
+          # Preserve the old download URL and use the new filename in the updater manifest.
+          SIG="$installer.sig"
           if [ -f "$SIG" ]; then
             VERSION="$VERSION" EXE="$EXE" SIG="$SIG" node -e '
               const fs = require("fs");
               fs.writeFileSync("out/latest.json", JSON.stringify({
                 version: process.env.VERSION,
-                notes: "SauFox launcher " + process.env.VERSION,
+                notes: "GRIFFIN FOX launcher " + process.env.VERSION,
                 pub_date: new Date().toISOString(),
                 platforms: { "windows-x86_64": {
                   signature: fs.readFileSync(process.env.SIG, "utf8").trim(),
-                  url: "https://github.com/thexfoxy/Launcher.SauFox/releases/download/latest/" + process.env.EXE,
+                  url: "https://github.com/thexfoxy/Launcher.SauFox/releases/download/latest/" + encodeURIComponent(process.env.EXE),
                 } },
               }, null, 2));'
             cat out/latest.json
@@ -100,8 +106,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: SauFox Launcher (latest)
-          body: The newest SauFox launcher for Windows. Download SauFox-Setup.exe and run it.
+          name: GRIFFIN FOX Launcher (latest)
+          body: The newest GRIFFIN FOX launcher for Windows. Download SauFox-Setup.exe and run it.
           make_latest: true
           files: |
             out/*.exe
