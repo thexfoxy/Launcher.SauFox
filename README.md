@@ -1,9 +1,9 @@
-# SauFox launcher
+# GRIFFIN FOX launcher
 
 A small desktop app (like Steam, in miniature) where a buyer signs in with
-their SauFox account, sees the games they own, installs them straight from
+their GRIFFIN FOX account, sees the games they own, installs them straight from
 our servers, and plays. Built with [Tauri](https://tauri.app) — a Rust
-backend and the same dark, orange-lit web look as the rest of SauFox.
+backend and the same dark, orange-lit web look as the rest of GRIFFIN FOX.
 
 Serves **Windows** first. The Rust code is cross-platform where it can be.
 
@@ -71,7 +71,7 @@ npm run tauri build               # make an installer
 ## Layout
 
 ```
-src/            the window (HTML/CSS/JS), the SauFox look
+src/            the window (HTML/CSS/JS), the GRIFFIN FOX look
 src-tauri/      the Rust backend
   src/auth.rs      sign-in handoff + loopback server
   src/session.rs   the session in the OS keychain

@@ -42,7 +42,7 @@ fn urldecode(s: &str) -> String {
     out
 }
 
-const DONE_PAGE: &str = "<!doctype html><meta charset=utf-8><title>SauFox</title><body style=\"background:#0f0f11;color:#f5f3ef;font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0\"><div style=\"text-align:center\"><h2>You can go back to the launcher.</h2><p style=\"color:#8e8c95\">This tab can be closed.</p></div>";
+const DONE_PAGE: &str = "<!doctype html><meta charset=utf-8><title>GRIFFIN FOX</title><body style=\"background:#0d0e0f;color:#f5f3ed;font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0\"><div style=\"text-align:center\"><h2>You can go back to the launcher.</h2><p style=\"color:#8e8c95\">This tab can be closed.</p></div>";
 
 /// Open the browser, wait for the website's callback, and turn the one-time
 /// token into a saved session. Blocks (call it off the UI thread).

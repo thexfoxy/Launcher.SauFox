@@ -1,6 +1,6 @@
-; SauFox launcher installer.
+; GRIFFIN FOX launcher installer.
 ; Based on Tauri's NSIS template for tauri-cli 2.12.1 (keep in step when
-; the CLI changes). SauFox changes, all marked "SauFox:": a dark theme in
+; the CLI changes). GRIFFIN FOX changes, all marked "GRIFFIN FOX:": a dark theme in
 ; the site's colours, our own art and words, and fewer pages (welcome,
 ; install, finish). Updates from the launcher run it silently (/UPDATE),
 ; so none of this shows then.
@@ -46,6 +46,8 @@ ${StrLoc}
 
 !define MANUFACTURER "{{manufacturer}}"
 !define PRODUCTNAME "{{product_name}}"
+; Keep the installer identity used by earlier versions.
+!define INSTALL_NAME "SauFox"
 !define VERSION "{{version}}"
 !define VERSIONWITHBUILD "{{version_with_build}}"
 !define HOMEPAGE "{{homepage}}"
@@ -70,9 +72,9 @@ ${StrLoc}
 !define WEBVIEW2BOOTSTRAPPERPATH "{{webview2_bootstrapper_path}}"
 !define WEBVIEW2INSTALLERPATH "{{webview2_installer_path}}"
 !define MINIMUMWEBVIEW2VERSION "{{minimum_webview2_version}}"
-!define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCTNAME}"
+!define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${INSTALL_NAME}"
 !define MANUKEY "Software\${MANUFACTURER}"
-!define MANUPRODUCTKEY "${MANUKEY}\${PRODUCTNAME}"
+!define MANUPRODUCTKEY "${MANUKEY}\${INSTALL_NAME}"
 !define UNINSTALLERSIGNCOMMAND "{{uninstaller_sign_cmd}}"
 !define ESTIMATEDSIZE "{{estimated_size}}"
 !define STARTMENUFOLDER "{{start_menu_folder}}"
@@ -84,7 +86,7 @@ Var WixMode
 Var OldMainBinaryName
 
 Name "${PRODUCTNAME}"
-BrandingText "SauFox Entertainment"
+BrandingText "GRIFFIN FOX"
 OutFile "${OUTFILE}"
 
 ; We don't actually use this value as default install path,
@@ -119,7 +121,7 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 
 !if "${INSTALLMODE}" == "both"
   !define MULTIUSER_MUI
-  !define MULTIUSER_INSTALLMODE_INSTDIR "${PRODUCTNAME}"
+  !define MULTIUSER_INSTALLMODE_INSTDIR "${INSTALL_NAME}"
   !define MULTIUSER_INSTALLMODE_COMMANDLINE
   !if "${ARCH}" == "x64"
     !define MULTIUSER_USE_PROGRAMFILES64
@@ -134,19 +136,19 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
   !include MultiUser.nsh
 !endif
 
-; SauFox: dark theme in the site's colours.
-!define SF_BG "0A0A0D"
-!define SF_TEXT "F6F4EF"
-!define SF_MUTED "8B8894"
+; GRIFFIN FOX: dark theme in the site's colours.
+!define SF_BG "0D0E0F"
+!define SF_TEXT "F5F3ED"
+!define SF_MUTED "A3A6A9"
 !define MUI_BGCOLOR "${SF_BG}"
 !define MUI_TEXTCOLOR "${SF_TEXT}"
-!define MUI_INSTFILESPAGE_COLORS "D7D4CE 101016"
+!define MUI_INSTFILESPAGE_COLORS "F5F3ED 202326"
 !define MUI_INSTFILESPAGE_PROGRESSBAR "smooth"
 !define MUI_CUSTOMFUNCTION_GUIINIT SauFoxGuiInit
 !define MUI_CUSTOMFUNCTION_UNGUIINIT un.SauFoxGuiInit
 !define MUI_WELCOMEFINISHPAGE_BITMAP_NOSTRETCH
 
-; SauFox: paints a window and everything inside it dark (one level down).
+; GRIFFIN FOX: paints a window and everything inside it dark (one level down).
 !macro SAUFOX_PAINT_FUNCS UN
 Function ${UN}SauFoxPaint
   Exch $R9
@@ -390,7 +392,7 @@ Function PageReinstall
     ${EndIf}
 
     ${NSD_SetFocus} $R2
-    ; SauFox: dark, like the rest.
+    ; GRIFFIN FOX: dark, like the rest.
     Push $R4
     Call SauFoxPaint
     nsDialogs::Show
@@ -482,7 +484,7 @@ Function PageLeaveReinstall
 FunctionEnd
 
 ; 5. Choose install directory page
-; SauFox: skipped; the launcher always installs for this user in app data.
+; GRIFFIN FOX: skipped; the launcher always installs for this user in app data.
 !define MUI_PAGE_CUSTOMFUNCTION_PRE Skip
 !insertmacro MUI_PAGE_DIRECTORY
 
@@ -508,7 +510,7 @@ FunctionEnd
 ;
 ; Don't auto jump to finish page after installation page,
 ; because the installation page has useful info that can be used debug any issues with the installer.
-; SauFox: go straight on to the finish page.
+; GRIFFIN FOX: go straight on to the finish page.
 ; Use show readme button in the finish page as a button create a desktop shortcut
 !define MUI_FINISHPAGE_SHOWREADME
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "$(createDesktop)"
@@ -583,19 +585,19 @@ FunctionEnd
 {{/each}}
 !insertmacro MUI_RESERVEFILE_LANGDLL
 
-; SauFox: our words.
-LangString sfWelcomeTitle ${LANG_ENGLISH} "Welcome to SauFox"
-LangString sfWelcomeText ${LANG_ENGLISH} "The SauFox launcher: your games, friends and chat in one place.$\r$\n$\r$\nIt keeps itself up to date from now on.$\r$\n$\r$\nClick Install to begin."
+; GRIFFIN FOX: our words.
+LangString sfWelcomeTitle ${LANG_ENGLISH} "Welcome to GRIFFIN FOX"
+LangString sfWelcomeText ${LANG_ENGLISH} "The GRIFFIN FOX launcher: your games, friends and chat in one place.$\r$\n$\r$\nIt keeps itself up to date from now on.$\r$\n$\r$\nClick Install to begin."
 LangString sfInstall ${LANG_ENGLISH} "Install"
-LangString sfFinishTitle ${LANG_ENGLISH} "SauFox is ready"
-LangString sfFinishText ${LANG_ENGLISH} "The launcher is installed. Sign in with your SauFox account and your library is waiting."
-LangString sfRunNow ${LANG_ENGLISH} "Open SauFox now"
-LangString sfWelcomeTitle ${LANG_FARSI} "به ساوفاکس خوش آمدید"
-LangString sfWelcomeText ${LANG_FARSI} "لانچر ساوفاکس: بازی‌ها، دوستان و چت، همه در یک جا.$\r$\n$\r$\nاز این به بعد خودش را به‌روز نگه می‌دارد.$\r$\n$\r$\nبرای شروع، «نصب» را بزنید."
+LangString sfFinishTitle ${LANG_ENGLISH} "GRIFFIN FOX is ready"
+LangString sfFinishText ${LANG_ENGLISH} "The launcher is installed. Sign in with your GRIFFIN FOX account and your library is waiting."
+LangString sfRunNow ${LANG_ENGLISH} "Open GRIFFIN FOX now"
+LangString sfWelcomeTitle ${LANG_FARSI} "به گریفین فاکس خوش آمدید"
+LangString sfWelcomeText ${LANG_FARSI} "لانچر گریفین فاکس: بازی‌ها، دوستان و چت، همه در یک جا.$\r$\n$\r$\nاز این به بعد خودش را به‌روز نگه می‌دارد.$\r$\n$\r$\nبرای شروع، «نصب» را بزنید."
 LangString sfInstall ${LANG_FARSI} "نصب"
-LangString sfFinishTitle ${LANG_FARSI} "ساوفاکس آماده است"
-LangString sfFinishText ${LANG_FARSI} "لانچر نصب شد. با حساب ساوفاکس وارد شوید؛ کتابخانه‌تان منتظر است."
-LangString sfRunNow ${LANG_FARSI} "همین حالا ساوفاکس را باز کن"
+LangString sfFinishTitle ${LANG_FARSI} "گریفین فاکس آماده است"
+LangString sfFinishText ${LANG_FARSI} "لانچر نصب شد. با حساب گریفین فاکس وارد شوید؛ کتابخانه‌تان منتظر است."
+LangString sfRunNow ${LANG_FARSI} "همین حالا گریفین فاکس را باز کن"
 {{#each language_files}}
   !include "{{this}}"
 {{/each}}
@@ -627,17 +629,17 @@ Function .onInit
     !if "${INSTALLMODE}" == "perMachine"
       ${If} ${RunningX64}
         !if "${ARCH}" == "x64"
-          StrCpy $INSTDIR "$PROGRAMFILES64\${PRODUCTNAME}"
+          StrCpy $INSTDIR "$PROGRAMFILES64\${INSTALL_NAME}"
         !else if "${ARCH}" == "arm64"
-          StrCpy $INSTDIR "$PROGRAMFILES64\${PRODUCTNAME}"
+          StrCpy $INSTDIR "$PROGRAMFILES64\${INSTALL_NAME}"
         !else
-          StrCpy $INSTDIR "$PROGRAMFILES\${PRODUCTNAME}"
+          StrCpy $INSTDIR "$PROGRAMFILES\${INSTALL_NAME}"
         !endif
       ${Else}
-        StrCpy $INSTDIR "$PROGRAMFILES\${PRODUCTNAME}"
+        StrCpy $INSTDIR "$PROGRAMFILES\${INSTALL_NAME}"
       ${EndIf}
     !else if "${INSTALLMODE}" == "currentUser"
-      StrCpy $INSTDIR "$LOCALAPPDATA\${PRODUCTNAME}"
+      StrCpy $INSTDIR "$LOCALAPPDATA\${INSTALL_NAME}"
     !endif
 
     Call RestorePreviousInstallLocation
@@ -827,7 +829,7 @@ Section Install
   WriteRegStr SHCTX "${UNINSTKEY}" "DisplayName" "${PRODUCTNAME}"
   WriteRegStr SHCTX "${UNINSTKEY}" "DisplayIcon" "$\"$INSTDIR\${MAINBINARYNAME}.exe$\""
   WriteRegStr SHCTX "${UNINSTKEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr SHCTX "${UNINSTKEY}" "Publisher" "${MANUFACTURER}"
+  WriteRegStr SHCTX "${UNINSTKEY}" "Publisher" "${PRODUCTNAME}"
   WriteRegStr SHCTX "${UNINSTKEY}" "InstallLocation" "$\"$INSTDIR$\""
   WriteRegStr SHCTX "${UNINSTKEY}" "UninstallString" "$\"$INSTDIR\uninstall.exe$\""
   WriteRegDWORD SHCTX "${UNINSTKEY}" "NoModify" "1"
@@ -1038,6 +1040,19 @@ Function un.SkipIfPassive
 FunctionEnd
 
 Function CreateOrUpdateStartMenuShortcut
+  ; Rename shortcuts owned by the previous launcher before retargeting them.
+  !insertmacro IsShortcutTarget "$SMPROGRAMS\$AppStartMenuFolder\${INSTALL_NAME}.lnk" "$INSTDIR\$OldMainBinaryName"
+  Pop $0
+  ${If} $0 = 1
+  ${AndIfNot} ${FileExists} "$SMPROGRAMS\$AppStartMenuFolder\${PRODUCTNAME}.lnk"
+    Rename "$SMPROGRAMS\$AppStartMenuFolder\${INSTALL_NAME}.lnk" "$SMPROGRAMS\$AppStartMenuFolder\${PRODUCTNAME}.lnk"
+  ${EndIf}
+  !insertmacro IsShortcutTarget "$SMPROGRAMS\${INSTALL_NAME}.lnk" "$INSTDIR\$OldMainBinaryName"
+  Pop $0
+  ${If} $0 = 1
+  ${AndIfNot} ${FileExists} "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+    Rename "$SMPROGRAMS\${INSTALL_NAME}.lnk" "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+  ${EndIf}
   ; We used to use product name as MAINBINARYNAME
   ; migrate old shortcuts to target the new MAINBINARYNAME
   StrCpy $R0 0
@@ -1080,6 +1095,13 @@ Function CreateOrUpdateStartMenuShortcut
 FunctionEnd
 
 Function CreateOrUpdateDesktopShortcut
+  ; Rename shortcuts owned by the previous launcher before retargeting them.
+  !insertmacro IsShortcutTarget "$DESKTOP\${INSTALL_NAME}.lnk" "$INSTDIR\$OldMainBinaryName"
+  Pop $0
+  ${If} $0 = 1
+  ${AndIfNot} ${FileExists} "$DESKTOP\${PRODUCTNAME}.lnk"
+    Rename "$DESKTOP\${INSTALL_NAME}.lnk" "$DESKTOP\${PRODUCTNAME}.lnk"
+  ${EndIf}
   ; We used to use product name as MAINBINARYNAME
   ; migrate old shortcuts to target the new MAINBINARYNAME
   !insertmacro IsShortcutTarget "$DESKTOP\${PRODUCTNAME}.lnk" "$INSTDIR\$OldMainBinaryName"

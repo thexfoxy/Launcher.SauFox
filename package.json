@@ -1,8 +1,8 @@
 {
   "name": "saufox-launcher",
   "private": true,
-  "version": "0.5.1",
-  "description": "SauFox Entertainment game launcher",
+  "version": "0.5.2",
+  "description": "GRIFFIN FOX game launcher",
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
